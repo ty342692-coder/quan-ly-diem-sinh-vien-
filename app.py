@@ -120,7 +120,7 @@ col4, col5 = st.columns(2)
 col4.metric("Tổng kết", f"{sinh_vien['Tong_ket']:.2f}")
 col5.metric("Xếp loại", sinh_vien['Xep_loai'])
 
-10. BIỂU ĐỒ ĐIỂM TỔNG KẾT
+#10. BIỂU ĐỒ ĐIỂM TỔNG KẾT
 
 st.header("4. Biểu đồ điểm tổng kết của 10 sinh viên")
 
