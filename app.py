@@ -137,7 +137,7 @@ plt.tight_layout()
 st.pyplot(fig)
 plt.close(fig)
 
-11. THÔNG TIN NGƯỜI THỰC HIỆN
+#11. THÔNG TIN NGƯỜI THỰC HIỆN
 
 st.divider()
 st.caption("Người thực hiện: [Võ Thị Thu Ý]")
