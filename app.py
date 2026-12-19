@@ -1,11 +1,11 @@
 
-QUẢN LÝ ĐIỂM SINH VIÊN BẰNG STREAMLIT
+#QUẢN LÝ ĐIỂM SINH VIÊN BẰNG STREAMLIT
 
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
 
-1. CẤU HÌNH TRANG WEB
+#1. CẤU HÌNH TRANG WEB
 
 st.set_page_config(
 page_title="Quản lý điểm sinh viên",
@@ -13,12 +13,12 @@ page_icon="📚",
 layout="wide"
 )
 
-2. TIÊU ĐỀ ỨNG DỤNG
+#2. TIÊU ĐỀ ỨNG DỤNG
 
 st.title("QUẢN LÝ ĐIỂM SINH VIÊN")
 st.write("Ứng dụng quản lý, thống kê và xếp loại điểm sinh viên.")
 
-3. TẠO DỮ LIỆU SINH VIÊN
+#3. TẠO DỮ LIỆU SINH VIÊN
 
 data = {
 'Ho_va_ten': [
@@ -40,7 +40,7 @@ data = {
 
 df = pd.DataFrame(data)
 
-4. TÍNH ĐIỂM TỔNG KẾT
+#4. TÍNH ĐIỂM TỔNG KẾT
 
 df['Tong_ket'] = (
 df['Chuyen_can'] * 0.2 +
@@ -48,7 +48,7 @@ df['Giua_ky'] * 0.3 +
 df['Cuoi_ky'] * 0.5
 )
 
-5. XẾP LOẠI SINH VIÊN
+#5. XẾP LOẠI SINH VIÊN
 
 def xep_loai(diem):
 if diem >= 8.5:
@@ -62,14 +62,14 @@ return 'Yếu'
 
 df['Xep_loai'] = df['Tong_ket'].apply(xep_loai)
 
-6. THỐNG KÊ ĐIỂM
+#6. THỐNG KÊ ĐIỂM
 
 diem_trung_binh = df['Tong_ket'].mean()
 sinh_vien_cao_nhat = df.loc[df['Tong_ket'].idxmax()]
 sinh_vien_thap_nhat = df.loc[df['Tong_ket'].idxmin()]
 so_sinh_vien_dat = (df['Tong_ket'] >= 5).sum()
 
-7. HIỂN THỊ BẢNG ĐIỂM
+#7. HIỂN THỊ BẢNG ĐIỂM
 
 st.header("1. Bảng điểm sinh viên")
 
@@ -85,7 +85,7 @@ df.rename(columns={
 use_container_width=True
 )
 
-8. HIỂN THỊ THỐNG KÊ
+#8. HIỂN THỊ THỐNG KÊ
 
 st.header("2. Thống kê kết quả học tập")
 
@@ -99,7 +99,7 @@ col4.metric("Số sinh viên đạt", f"{so_sinh_vien_dat}/10")
 st.write("Sinh viên có điểm cao nhất:", sinh_vien_cao_nhat['Ho_va_ten'])
 st.write("Sinh viên có điểm thấp nhất:", sinh_vien_thap_nhat['Ho_va_ten'])
 
-9. CHỌN SINH VIÊN XEM ĐIỂM CHI TIẾT
+#9. CHỌN SINH VIÊN XEM ĐIỂM CHI TIẾT
 
 st.header("3. Tra cứu điểm sinh viên")
 
